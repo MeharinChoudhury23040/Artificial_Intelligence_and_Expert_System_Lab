@@ -1,0 +1,21 @@
+% Prolog Basic Program
+% Meharin Choudhury
+% IT-23040
+
+% Facts
+male(mamun).
+male(nazmul).
+
+female(shama).
+female(sokina).
+
+% parents(Child, Father, Mother)
+parents(mamun, nazmul, sokina).
+parents(shama, nazmul, sokina).
+
+% Rule: X is sister of Y
+sister_of(X, Y) :-
+    female(X),
+    parents(X, F, M),
+    parents(Y, F, M),
+    X \= Y.

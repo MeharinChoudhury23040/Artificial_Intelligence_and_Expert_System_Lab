@@ -1,0 +1,22 @@
+% Practical Arithmatic Problem using Prolog
+% Meharin Choudhury
+% IT-23040
+
+% Arithmetic facts are not required
+
+% Rule to add two numbers
+add(X, Y, Sum) :-
+Sum is X + Y.
+
+% Rule to subtract two numbers
+subtract(X, Y, Result) :-
+Result is X - Y.
+
+% Rule to multiply two numbers
+multiply(X, Y, Result) :-
+Result is X * Y.
+
+% Rule to divide two numbers
+divide(X, Y, Result) :-
+Y \= 0,
+Result is X / Y.

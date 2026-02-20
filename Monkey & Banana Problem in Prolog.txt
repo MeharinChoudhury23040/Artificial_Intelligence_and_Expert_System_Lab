@@ -1,0 +1,36 @@
+% Monkey and Banana Problem in Prolog
+% Meharin Choudhury
+% IT-23040
+
+% Initial state representation
+% state(MonkeyPosition, MonkeyStatus, BoxPosition, HasBanana)
+
+% Goal state
+goal(state(_, _, _, has_banana)).
+
+% Monkey can grab banana if on box and banana is reachable
+action(state(middle, on_box, middle, no_banana),
+grab,
+state(middle, on_box, middle, has_banana)).
+
+% Monkey can climb the box if at same position
+action(state(P, on_floor, P, B),
+climb,
+state(P, on_box, P, B)).
+
+% Monkey can push the box from one place to another
+action(state(P1, on_floor, P1, B),
+push(P1, P2),
+state(P2, on_floor, P2, B)).
+
+% Monkey can walk from one place to another
+action(state(P1, on_floor, Box, B),
+walk(P1, P2),
+state(P2, on_floor, Box, B)).
+
+% Solve using recursion
+solve(State, []) :- goal(State).
+
+solve(State, [Action | Rest]) :-
+action(State, Action, NewState),
+solve(NewState, Rest).
