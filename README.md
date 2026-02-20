@@ -1,1 +1,1 @@
-# Artificial_Intelligence_-_Expert_System_Lab
+# Artificial_Intelligence_and_Expert_System_Lab
